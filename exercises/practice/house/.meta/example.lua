@@ -1,34 +1,34 @@
 local house = {}
 
-local stuff = {
-  'the house that Jack built.',
-  'the malt\nthat lay in ',
-  'the rat\nthat ate ',
-  'the cat\nthat killed ',
-  'the dog\nthat worried ',
-  'the cow with the crumpled horn\nthat tossed ',
-  'the maiden all forlorn\nthat milked ',
-  'the man all tattered and torn\nthat kissed ',
-  'the priest all shaven and shorn\nthat married ',
-  'the rooster that crowed in the morn\nthat woke ',
-  'the farmer sowing his corn\nthat kept ',
-  'the horse and the hound and the horn\nthat belonged to '
+local subjects = {
+  'house that Jack built.',
+  'malt that lay in',
+  'rat that ate',
+  'cat that killed',
+  'dog that worried',
+  'cow with the crumpled horn that tossed',
+  'maiden all forlorn that milked',
+  'man all tattered and torn that kissed',
+  'priest all shaven and shorn that married',
+  'rooster that crowed in the morn that woke',
+  'farmer sowing his corn that kept',
+  'horse and the hound and the horn that belonged to'
 }
 
-house.verse = function(which)
-  local verse = ''
-  for i = 1, which do
-    verse = stuff[i] .. verse
+local function verse(which)
+  local parts = { 'This is' }
+  for i = which, 1, -1 do
+    table.insert(parts, 'the ' .. subjects[i])
   end
-  return 'This is ' .. verse
+  return table.concat(parts, ' ')
 end
 
-house.recite = function()
+house.recite = function(start_verse, end_verse)
   local verses = {}
-  for i = 1, #stuff do
-    table.insert(verses, house.verse(i))
+  for i = start_verse, end_verse do
+    table.insert(verses, verse(i))
   end
-  return table.concat(verses, '\n')
+  return verses
 end
 
 return house

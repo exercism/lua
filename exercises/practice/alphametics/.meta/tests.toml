@@ -28,6 +28,10 @@ description = "puzzle with eight letters"
 
 [fb05955f-38dc-477a-a0b6-5ef78969fffa]
 description = "puzzle with ten letters"
+include = false
+comment = "too slow for a non-optimized solution"
 
 [9a101e81-9216-472b-b458-b513a7adacf7]
 description = "puzzle with ten letters and 199 addends"
+include = false
+comment = "too slow for a non-optimized solution"

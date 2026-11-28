@@ -1,9 +1,6 @@
 local house = {}
 
-house.verse = function(which)
-end
-
-house.recite = function()
+house.recite = function(start_verse, end_verse)
 end
 
 return house
