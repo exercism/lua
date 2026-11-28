@@ -1,22 +1,33 @@
 local triangle = {}
 
-function triangle.kind(a, b, c)
-  local function violates_inequality()
-    local sides = { a, b, c }
-    table.sort(sides)
-    return sides[1] + sides[2] <= sides[3]
-  end
+local function valid(a, b, c)
+  local sides = { a, b, c }
+  table.sort(sides)
+  return sides[1] > 0 and sides[1] + sides[2] >= sides[3]
+end
 
-  if (a <= 0 or b <= 0 or c <= 0 or violates_inequality()) then
-    error("Input Error")
+local function matching_sides(a, b, c)
+  local sides = { a, b, c }
+  table.sort(sides)
+  if sides[1] == sides[2] and sides[2] == sides[3] then
+    return 3
+  elseif sides[1] == sides[2] or sides[2] == sides[3] then
+    return 2
+  else
+    return 0
   end
-  if (a == b and a == c) then
-    return "equilateral"
-  end
-  if (a == b or a == c or c == b) then
-    return "isosceles"
-  end
-  return "scalene"
+end
+
+function triangle.is_scalene(a, b, c)
+  return valid(a, b, c) and matching_sides(a, b, c) == 0
+end
+
+function triangle.is_isosceles(a, b, c)
+  return valid(a, b, c) and matching_sides(a, b, c) >= 2
+end
+
+function triangle.is_equilateral(a, b, c)
+  return valid(a, b, c) and matching_sides(a, b, c) == 3
 end
 
 return triangle
