@@ -109,7 +109,7 @@ describe('protein-translation', function()
     assert.are.same({ 'Methionine', 'Methionine' }, protein_translation.proteins('AUGAUG'))
   end)
 
-  it('unknown amino acids, not part of a codon, can\'t translate', function()
+  it("unknown nucleotides, not part of a codon, can't translate", function()
     assert.has_error(function()
       protein_translation.proteins('XYZ')
     end)

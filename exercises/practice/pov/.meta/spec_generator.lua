@@ -32,6 +32,7 @@ return {
   module_name = 'pov',
 
   test_helpers = [[
+    -- The order of a node's children is not significant
     local function with_sorted_children(node)
       local label, children = node[1], node[2]
       if not children then
