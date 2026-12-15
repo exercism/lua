@@ -91,7 +91,7 @@ describe('line-up', function()
     assert.are.same(expected, line_up.format('Nayra', 62))
   end)
 
-  it('format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12', function()
+  it('format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12', function()
     local expected = 'Ugo, you are the 72nd customer we serve today. Thank you!'
     assert.are.same(expected, line_up.format('Ugo', 72))
   end)
@@ -101,7 +101,7 @@ describe('line-up', function()
     assert.are.same(expected, line_up.format('Boris', 91))
   end)
 
-  it('format exceptional ordinal numeral 100', function()
+  it('format non-exceptional ordinal numeral 100', function()
     local expected = 'John, you are the 100th customer we serve today. Thank you!'
     assert.are.same(expected, line_up.format('John', 100))
   end)

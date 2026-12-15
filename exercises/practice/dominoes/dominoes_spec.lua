@@ -11,7 +11,7 @@ describe('dominoes', function()
     assert.is_true(dominoes.can_chain(input))
   end)
 
-  it('singleton that can\'t be chained', function()
+  it("singleton that can't be chained", function()
     local input = { { 1, 2 } }
     assert.is_false(dominoes.can_chain(input))
   end)
@@ -26,7 +26,7 @@ describe('dominoes', function()
     assert.is_true(dominoes.can_chain(input))
   end)
 
-  it('can\'t be chained', function()
+  it("can't be chained", function()
     local input = { { 1, 2 }, { 4, 1 }, { 2, 3 } }
     assert.is_false(dominoes.can_chain(input))
   end)

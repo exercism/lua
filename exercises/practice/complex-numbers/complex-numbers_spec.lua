@@ -132,7 +132,7 @@ describe('complex-numbers', function()
   end)
 
   describe('complex exponential function', function()
-    it('euler\'s identity/formula', function()
+    it("euler's identity/formula", function()
       assert.equal(Complex(-1, 0), Complex(0, pi).exp())
     end)
 

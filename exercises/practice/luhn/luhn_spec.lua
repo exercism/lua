@@ -77,15 +77,15 @@ describe('luhn', function()
     assert.is_true(luhn.valid('109'))
   end)
 
-  it('using ascii value for non-doubled non-digit isn\'t allowed', function()
+  it("using ascii value for non-doubled non-digit isn't allowed", function()
     assert.is_false(luhn.valid('055b 444 285'))
   end)
 
-  it('using ascii value for doubled non-digit isn\'t allowed', function()
+  it("using ascii value for doubled non-digit isn't allowed", function()
     assert.is_false(luhn.valid(':9'))
   end)
 
-  it('non-numeric, non-space char in the middle with a sum that\'s divisible by 10 isn\'t allowed', function()
+  it("non-numeric, non-space char in the middle with a sum that's divisible by 10 isn't allowed", function()
     assert.is_false(luhn.valid('59%59'))
   end)
 end)
