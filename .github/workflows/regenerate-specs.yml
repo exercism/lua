@@ -1,0 +1,90 @@
+name: Regenerate Specs
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate-specs:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - uses: leafo/gh-actions-lua@32909a2dea0a48c433aec79e7fcd31b4cd55800f
+        with:
+          luaVersion: 5.5
+
+      - uses: leafo/gh-actions-luarocks@1c4a92caecc8f6850f673cbadfd57b3e555417ce
+
+      - name: install
+        run: |
+          luarocks install dkjson
+          export CMAKE_BUILD_PARALLEL_LEVEL=$(nproc)
+          export MAKEFLAGS=-j$(nproc)
+          luarocks install --server=https://luarocks.org/dev luaformatter
+
+      - name: regenerate-specs
+        run: |
+          mapfile -t exercises < <(find exercises/practice -name spec_generator.lua | cut -d/ -f3 | sort)
+
+          if ((${#exercises[@]} == 0)); then
+            echo '::error::No spec generators found. Did the exercises layout change?'
+            exit 1
+          fi
+
+          failed=()
+          for exercise in "${exercises[@]}"; do
+            if ! bin/generate-spec "$exercise"; then
+              failed+=("$exercise")
+            fi
+          done
+
+          if ((${#failed[@]} > 0)); then
+            printf '::error::Failed to regenerate specs for: %s\n' "${failed[*]}"
+            exit 1
+          fi
+
+      - name: check-for-changes
+        id: check
+        run: |
+          if git diff --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            {
+              echo 'files<<FILES'
+              git diff --name-only | sed 's/^/- /'
+              echo 'FILES'
+            } >> "$GITHUB_OUTPUT"
+            git status --short
+            git diff
+          fi
+
+      - name: open-pull-request
+        id: pr
+        if: steps.check.outputs.changed == 'true'
+        continue-on-error: true
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03
+        with:
+          branch: regenerate-specs
+          delete-branch: true
+          commit-message: Regenerate specs
+          title: Regenerate specs
+          add-paths: exercises/practice
+          body: |
+            The nightly spec regeneration found that these specs differ from the ones generated from the current upstream canonical data:
+
+            ${{ steps.check.outputs.files }}
+
+            This pull request was created automatically by the *Regenerate Specs* workflow.
+
+      - name: fail-if-changed
+        if: steps.check.outputs.changed == 'true' && steps.pr.outputs.pull-request-number == ''
+        run: |
+          echo '::error::The regenerated specs differ from the committed ones, and no pull request could be opened (this run needs write access to the repository).'
+          exit 1
